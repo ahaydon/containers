@@ -1,0 +1,25 @@
+services:
+
+  db:
+    image: docker.io/library/postgres
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+
+  admin:
+    image: docker.io/dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: "admin@${USER}.me"
+      PGADMIN_DEFAULT_PASSWORD: admin
+    volumes:
+      - ./servers.json:/pgadmin4/servers.json
+    ports:
+      - 8432:80
+
+volumes:
+  pgdata:
