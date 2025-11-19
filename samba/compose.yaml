@@ -1,0 +1,32 @@
+services:
+
+  samba:
+    image: ghcr.io/servercontainers/samba
+    restart: always
+    ports:
+      - 139:139
+      - 445:445
+    environment:
+      SAMBA_CONF_LOG_LEVEL: 3
+      SAMBA_GLOBAL_CONFIG_protocol: SMB3
+
+      WSDD2_DISABLE: 1
+      AVAHI_DISABLE: 1
+      NETBIOS_DISABLE: 1
+
+      GROUP_users: 1501
+
+      ACCOUNT_${USER}: password
+      UID_${USER}: 1003
+      GROUPS_${USER}: users
+
+      SAMBA_VOLUME_CONFIG_data_share: |
+        [Data]
+          path=/shares/data
+          valid users = @users
+          guest ok = no
+          read only = no
+          browseable = yes
+
+    volumes:
+      - ./shares/:/shares/
